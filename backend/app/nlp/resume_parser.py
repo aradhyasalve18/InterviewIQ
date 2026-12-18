@@ -133,7 +133,7 @@ def parse_experience(lines: list[str], nlp, skill_names: set[str]) -> list[dict]
             continue
         dm = DATE_RE.search(htext)
         duration = f"{dm.group(1)} - {dm.group(2)}" if dm else ""
-        h = DATE_RE.sub("", htext)
+        h = re.sub(r"\(\s*\)|\[\s*\]", "", DATE_RE.sub("", htext))
         segs = [_clean_seg(s) for s in SEP.split(h) if _clean_seg(s)]
         role, org = "", ""
         for s in segs:
@@ -186,7 +186,7 @@ def parse_education(lines: list[str]) -> list[dict]:
             ym = re.search(r"((?:19|20)\d{2}\s*[-–—]\s*(?:(?:19|20)\d{2}|present)|(?:19|20)\d{2})", block, re.I)
             deg = _clean_seg(d.group(0)) if d else ""
             if d:
-                tail = re.match(r"\s+in\s+([A-Za-z &]+?)(?=\s*[|,(]|\s*$|\s+\d)", block[d.end():])
+                tail = re.match(r"\.?\s+in\s+([A-Za-z &]+?)(?=\s*[|,(]|\s*$|\s+\d)", block[d.end():])
                 deg = deg + (" in " + tail.group(1).strip() if tail else "")
             out.append({"degree": deg, "institution": _clean_seg(inst.group(0)) if inst else "", "year": ym.group(1) if ym else ""})
         i += 1
