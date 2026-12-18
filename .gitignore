@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.db
+backend/reports/.cv_cache.pkl
+backend/models/whisper/
+node_modules/
+frontend/dist/
+.env
+.DS_Store
+.vscode/
+.idea/
+# backend/models/answer_classifier.pkl and backend/datasets/*.csv are intentionally COMMITTED
+# so teammates can run the app without retraining.
+*.tsbuildinfo
+
+# Local test resumes (kept on your machine only)
+/sample_resumes/

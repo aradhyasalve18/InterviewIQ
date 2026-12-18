@@ -1,0 +1,9 @@
+                    precision    recall  f1-score   support
+
+          Relevant     1.0000    1.0000    1.0000       128
+Partially Relevant     0.9804    0.9804    0.9804       102
+        Irrelevant     0.9815    0.9815    0.9815       108
+
+          accuracy                         0.9882       338
+         macro avg     0.9873    0.9873    0.9873       338
+      weighted avg     0.9882    0.9882    0.9882       338

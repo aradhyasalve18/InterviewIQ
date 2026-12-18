@@ -1,0 +1,159 @@
+{
+  "model_name": "LogisticRegression",
+  "classifier_params": {
+    "C": 10.0
+  },
+  "vectoriser": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 5000,
+    "sim_feature_scale": 3.0
+  },
+  "selected_random_seed": 21,
+  "seeds_tested": [
+    1,
+    7,
+    21,
+    42,
+    101
+  ],
+  "split_seed": 42,
+  "selection_metric": "cross-validated macro F1 (training partition only)",
+  "cv_macro_f1_mean_over_seeds": 0.9857,
+  "cv_macro_f1_std_over_seeds": 0.0008,
+  "cv_per_seed_macro_f1": {
+    "1": 0.9842,
+    "7": 0.9865,
+    "21": 0.9857,
+    "42": 0.9857,
+    "101": 0.9865
+  },
+  "cv_macro_recall": 0.9859,
+  "cv_accuracy": 0.9867,
+  "unstable": false,
+  "test_metrics": {
+    "accuracy": 0.9882,
+    "macro_precision": 0.9873,
+    "macro_recall": 0.9873,
+    "macro_f1": 0.9873,
+    "weighted_f1": 0.9882
+  },
+  "test_per_class": {
+    "Relevant": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 128.0
+    },
+    "Partially Relevant": {
+      "precision": 0.9804,
+      "recall": 0.9804,
+      "f1-score": 0.9804,
+      "support": 102.0
+    },
+    "Irrelevant": {
+      "precision": 0.9815,
+      "recall": 0.9815,
+      "f1-score": 0.9815,
+      "support": 108.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Relevant",
+      "Partially Relevant",
+      "Irrelevant"
+    ],
+    "matrix": [
+      [
+        128,
+        0,
+        0
+      ],
+      [
+        0,
+        100,
+        2
+      ],
+      [
+        0,
+        2,
+        106
+      ]
+    ]
+  },
+  "diagnostic_unseen_questions": {
+    "held_out_questions": 23,
+    "macro_f1": 0.9751,
+    "accuracy": 0.9767
+  },
+  "dataset": {
+    "rows": 1689,
+    "missing_values": 0,
+    "duplicate_question_answer_pairs": 0,
+    "class_distribution": {
+      "Relevant": 642,
+      "Irrelevant": 541,
+      "Partially Relevant": 506
+    },
+    "topic_distribution": {
+      "Resume": 139,
+      "HR": 125,
+      "Python": 95,
+      "Data Structures and Algorithms": 93,
+      "Operating Systems": 92,
+      "REST APIs": 92,
+      "SQL": 91,
+      "JavaScript": 91,
+      "Node.js": 91,
+      "MongoDB": 91,
+      "OOP": 90,
+      "Express.js": 88,
+      "Computer Networks": 87,
+      "React": 87,
+      "HTML/CSS": 87,
+      "DBMS": 86,
+      "Java": 84,
+      "C++": 80
+    },
+    "unique_questions": 113,
+    "unique_answers": 1638,
+    "imbalance_ratio_max_over_min": 1.269
+  },
+  "split": {
+    "train_rows": 1351,
+    "test_rows": 338,
+    "train_class_distribution": {
+      "Relevant": 514,
+      "Irrelevant": 433,
+      "Partially Relevant": 404
+    },
+    "test_class_distribution": {
+      "Relevant": 128,
+      "Irrelevant": 108,
+      "Partially Relevant": 102
+    },
+    "shared_answer_strings_between_train_and_test": 0
+  },
+  "labels": [
+    "Relevant",
+    "Partially Relevant",
+    "Irrelevant"
+  ],
+  "input_columns": [
+    "question",
+    "answer",
+    "expected_answer",
+    "concepts_spec"
+  ],
+  "dataset_is_synthetic": true,
+  "library_versions": {
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  },
+  "trained_in_seconds": 123.7
+}
